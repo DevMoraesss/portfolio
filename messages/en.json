@@ -10,7 +10,17 @@
   },
   "Hero": {
     "role": "Full-stack Developer",
-    "availability": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil"
+    "availability": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil",
+    "projectsLabel": "Projects",
+    "live": "Open the site",
+    "code": "View the code",
+    "back": "Back to the system",
+    "projects": {
+      "physioflow": "Clinic management for physiotherapists: patients, schedule, progress notes and billing. In production for a real client.",
+      "crazy-training": "Daily workouts, sets, loads and rest timers in the phone browser. AI reads the workout plan from a PDF.",
+      "financemove": "Personal finance with accounts, credit card bills, installments, recurring entries and category budgets.",
+      "lab-tech": "An open platform for learning tech from scratch, with scenes that show how data travels back and forth."
+    }
   },
   "NotFound": {
     "title": "Page not found",

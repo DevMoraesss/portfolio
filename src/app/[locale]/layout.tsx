@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,7 +7,7 @@ import { Header } from "@/components/header";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 // Roda antes da primeira pintura, para a tela não piscar no tema errado.
 const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="light"?"light":"dark"}catch{}`;
@@ -38,7 +38,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={locale === "pt" ? "pt-BR" : "en"}
       data-theme="dark"
-      className={geist.variable}
+      className={archivo.variable}
       suppressHydrationWarning
     >
       <head>
@@ -53,7 +53,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             {t("skip")}
           </a>
           <Header />
-          <main id="content" className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-16">
+          <main id="content" className="flex flex-1 flex-col">
             {children}
           </main>
         </NextIntlClientProvider>

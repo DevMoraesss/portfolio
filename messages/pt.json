@@ -10,7 +10,17 @@
   },
   "Hero": {
     "role": "Desenvolvedor Full-stack",
-    "availability": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP"
+    "availability": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP",
+    "projectsLabel": "Projetos",
+    "live": "Abrir o site",
+    "code": "Ver o código",
+    "back": "Voltar ao sistema",
+    "projects": {
+      "physioflow": "Gestão clínica para fisioterapeutas: pacientes, agenda, evoluções e financeiro. Em produção para uma cliente real.",
+      "crazy-training": "Treino do dia, séries, cargas e descanso no navegador do celular. A ficha em PDF é lida por IA.",
+      "financemove": "Finanças pessoais com contas, faturas de cartão, parcelamento, recorrência e orçamento por categoria.",
+      "lab-tech": "Plataforma aberta para aprender tecnologia do zero, com cenas que mostram como os dados vão e voltam."
+    }
   },
   "NotFound": {
     "title": "Página não encontrada",

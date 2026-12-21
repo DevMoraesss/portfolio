@@ -4,8 +4,8 @@ import { Link } from "@/i18n/navigation";
 
 export function Header() {
   return (
-    <header className="border-b border-border">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <header className="absolute inset-x-0 top-0 z-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" className="font-semibold">
           Juan Moraes
         </Link>
