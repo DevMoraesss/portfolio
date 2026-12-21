@@ -1,0 +1,19 @@
+{
+  "Metadata": {
+    "title": "Juan Moraes | Desenvolvedor Full-stack",
+    "description": "Portfólio de Juan Moraes, desenvolvedor full-stack em Campinas-SP."
+  },
+  "Header": {
+    "skip": "Pular para o conteúdo",
+    "language": "Idioma",
+    "toggleTheme": "Alternar entre tema claro e escuro"
+  },
+  "Hero": {
+    "role": "Desenvolvedor Full-stack",
+    "availability": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP"
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "back": "Voltar ao início"
+  }
+}
