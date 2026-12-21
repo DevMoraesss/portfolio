@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.lighthouseci/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
+
+# notas locais, fora do repositorio publico
+/PLANO.md
+/.claude/
