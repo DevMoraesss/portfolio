@@ -1,0 +1,19 @@
+{
+  "Metadata": {
+    "title": "Juan Moraes | Full-stack Developer",
+    "description": "Portfolio of Juan Moraes, a full-stack developer based in Campinas, Brazil."
+  },
+  "Header": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "toggleTheme": "Toggle light and dark theme"
+  },
+  "Hero": {
+    "role": "Full-stack Developer",
+    "availability": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
+}
