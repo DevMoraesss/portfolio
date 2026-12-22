@@ -30,8 +30,19 @@
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
+  }
+
+  /* O dedo na vertical continua rolando a página; na horizontal, gira a cena. */
+  canvas {
+    touch-action: pan-y;
   }
 
   :focus-visible {

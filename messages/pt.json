@@ -11,15 +11,138 @@
   "Hero": {
     "role": "Desenvolvedor Full-stack",
     "availability": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP",
-    "projectsLabel": "Projetos",
+    "start": "Começar a visita",
+    "read": "Ler sobre os projetos",
+    "universe": "Universo",
+    "path": "Onde você está",
+    "map": "Mapa dos projetos",
+    "visit": "Visitar {name}",
+    "explain": "Entender o projeto",
+    "previous": "Anterior",
+    "next": "Próximo",
     "live": "Abrir o site",
     "code": "Ver o código",
-    "back": "Voltar ao sistema",
-    "projects": {
-      "physioflow": "Gestão clínica para fisioterapeutas: pacientes, agenda, evoluções e financeiro. Em produção para uma cliente real.",
-      "crazy-training": "Treino do dia, séries, cargas e descanso no navegador do celular. A ficha em PDF é lida por IA.",
-      "financemove": "Finanças pessoais com contas, faturas de cartão, parcelamento, recorrência e orçamento por categoria.",
-      "lab-tech": "Plataforma aberta para aprender tecnologia do zero, com cenas que mostram como os dados vão e voltam."
+    "hintTouch": "Toque em uma galáxia ou planeta. Deslize para o lado para girar.",
+    "hintMouse": "Clique para viajar, arraste para girar. As setas trocam de projeto e Esc volta."
+  },
+  "Cases": {
+    "title": "Projetos",
+    "intro": "O problema, a solução e a decisão técnica mais interessante de cada um.",
+    "problem": "O problema",
+    "solution": "A solução",
+    "challenge": "O desafio técnico",
+    "flow": "Como funciona, em ordem"
+  },
+  "Galaxies": {
+    "health": {
+      "name": "Saúde",
+      "description": "Sistemas para quem cuida de pessoas e para quem cuida de si."
+    },
+    "daily": {
+      "name": "Dia a dia",
+      "description": "Ferramentas para organizar o dinheiro e as conversas."
+    },
+    "content": {
+      "name": "Conteúdo",
+      "description": "Lugares para aprender e para descobrir algo novo."
+    }
+  },
+  "Projects": {
+    "physioflow": {
+      "status": "Em produção para uma cliente real",
+      "summary": "Gestão clínica para fisioterapeutas: pacientes, agenda, evoluções e financeiro.",
+      "problem": "Uma fisioterapeuta autônoma precisava reunir em um só lugar os pacientes, a agenda, os prontuários e os pagamentos.",
+      "solution": "Um sistema web em que cada tratamento vira um protocolo dividido em ciclos. Concluir uma sessão avança o ciclo sozinho, e desfazer volta ao ponto certo. Cada profissional vê só os próprios pacientes.",
+      "challenge": "O servidor trabalha no horário universal (UTC). Depois das 21h no Brasil, lá já é o dia seguinte, e o painel mostrava a agenda errada. A solução foi um relógio do consultório, coberto por testes, que descobre o dia certo antes de consultar o banco.",
+      "steps": [
+        "Cadastro do paciente",
+        "Avaliação",
+        "Protocolo em ciclos",
+        "Sessões na agenda",
+        "Fechamento do mês"
+      ]
+    },
+    "crazy-training": {
+      "status": "Em desenvolvimento",
+      "summary": "Treino do dia no navegador do celular, com a ficha em PDF lida por IA.",
+      "problem": "A ficha do treinador costuma chegar em PDF. Passar cada exercício, série e descanso para um aplicativo à mão é demorado.",
+      "solution": "A pessoa envia o PDF, a IA monta o programa e nada é salvo antes da revisão. Durante o treino, o app traz as cargas da última vez e conta o descanso. Os dados ficam no aparelho e sincronizam com a conta.",
+      "challenge": "Uma IA pode inventar informação, como o link de um vídeo. Por isso o servidor extrai os links do PDF antes e descarta qualquer endereço que não esteja lá. A resposta também precisa seguir um formato fixo, conferido pelo código.",
+      "steps": [
+        "Ficha em PDF",
+        "Links extraídos",
+        "IA organiza",
+        "Pessoa revisa",
+        "Treino pronto"
+      ]
+    },
+    "psicoflow": {
+      "status": "Projeto de estudo",
+      "summary": "Gestão de atendimentos para psicólogos: pacientes, consultas e prontuários.",
+      "problem": "O atendimento psicológico envolve cadastro, consulta e prontuário, que perdem o sentido quando ficam separados.",
+      "solution": "Uma API com login e uma interface web. A consulta liga o paciente ao profissional, e cada consulta tem no máximo um prontuário, com resumo, objetivos e observações.",
+      "challenge": "Organizar o código para crescer sem virar um bloco só. As regras ficam em uma camada própria, separada do banco de dados e das rotas, com repositórios fazendo a ligação.",
+      "steps": [
+        "Login",
+        "Paciente",
+        "Consulta",
+        "Prontuário"
+      ]
+    },
+    "financemove": {
+      "status": "MVP no ar",
+      "summary": "Finanças pessoais com contas, faturas de cartão, parcelas, recorrências e orçamento.",
+      "problem": "Saber quanto se deve no cartão é mais difícil do que parece: uma compra parcelada pesa em vários meses, e cada cartão fecha em um dia.",
+      "solution": "Um app que distribui as parcelas pelas faturas certas, lança as contas recorrentes e compara os gastos com o orçamento de cada categoria.",
+      "challenge": "Se o cartão fecha dia 25 e vence dia 2, a fatura de setembro fecha em agosto. Essa regra ficou em um único lugar, usado pelos dois módulos que precisam dela, com testes inclusive para a virada do ano.",
+      "steps": [
+        "Compra no cartão",
+        "Parcelas",
+        "Fatura certa",
+        "Orçamento",
+        "Painel do mês"
+      ]
+    },
+    "zapzap": {
+      "status": "Projeto de estudo",
+      "summary": "Painel para acompanhar e responder conversas do WhatsApp a partir de um banco próprio.",
+      "problem": "Quem usa mais de um número de WhatsApp precisa alternar entre eles e não tem o histórico em um banco que possa consultar.",
+      "solution": "O número é conectado por QR code. Um servidor busca as conversas pela Evolution API, guarda tudo no PostgreSQL e mostra em uma tela de chat, que também envia mensagens.",
+      "challenge": "A sincronização roda várias vezes e não pode duplicar mensagens. Cada registro tem uma chave única: se já existe, é atualizado; se não, é criado. Um erro em um número não interrompe os outros.",
+      "steps": [
+        "WhatsApp",
+        "Evolution API",
+        "Sincronização",
+        "Banco próprio",
+        "Tela de chat"
+      ]
+    },
+    "lab-tech": {
+      "status": "Em construção",
+      "summary": "Plataforma aberta para aprender tecnologia do zero, com cenas que mostram os dados se movendo.",
+      "problem": "Quem está começando lê sobre memória, código e redes, mas não consegue ver o que acontece lá dentro.",
+      "solution": "Cada lição tem uma cena isométrica em que um pacote de dados percorre o caminho, passo a passo, ao lado do código correspondente.",
+      "challenge": "Manter as lições fáceis de criar e difíceis de quebrar. O conteúdo fica em arquivos JSON, separado do site, e um verificador confere cada um antes da publicação. As páginas já saem prontas, sem depender de servidor.",
+      "steps": [
+        "Trilha",
+        "Lição",
+        "Cena animada",
+        "Código ao lado",
+        "Revisão"
+      ]
+    },
+    "flixfilme": {
+      "status": "No ar",
+      "summary": "Catálogo de filmes em cartaz com detalhes, trailer e lista de favoritos.",
+      "problem": "A primeira versão era uma aplicação React antiga, com interface e estrutura que precisavam ser refeitas.",
+      "solution": "O catálogo foi reconstruído em Next.js. Os dados vêm da API do TMDB, e a lista de favoritos fica salva no navegador, sem precisar de conta.",
+      "challenge": "Decidir o que roda no servidor e o que roda no navegador. A página do filme é montada no servidor, e só o botão de favoritar, que depende da pessoa, roda no navegador.",
+      "steps": [
+        "Filmes em cartaz",
+        "Detalhes",
+        "Trailer",
+        "Favoritos"
+      ]
     }
   },
   "NotFound": {

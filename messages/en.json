@@ -11,15 +11,138 @@
   "Hero": {
     "role": "Full-stack Developer",
     "availability": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil",
-    "projectsLabel": "Projects",
+    "start": "Start the tour",
+    "read": "Read about the projects",
+    "universe": "Universe",
+    "path": "Where you are",
+    "map": "Project map",
+    "visit": "Visit {name}",
+    "explain": "Understand the project",
+    "previous": "Previous",
+    "next": "Next",
     "live": "Open the site",
     "code": "View the code",
-    "back": "Back to the system",
-    "projects": {
-      "physioflow": "Clinic management for physiotherapists: patients, schedule, progress notes and billing. In production for a real client.",
-      "crazy-training": "Daily workouts, sets, loads and rest timers in the phone browser. AI reads the workout plan from a PDF.",
-      "financemove": "Personal finance with accounts, credit card bills, installments, recurring entries and category budgets.",
-      "lab-tech": "An open platform for learning tech from scratch, with scenes that show how data travels back and forth."
+    "hintTouch": "Tap a galaxy or planet. Swipe sideways to rotate.",
+    "hintMouse": "Click to travel, drag to rotate. Arrow keys change project and Esc goes back."
+  },
+  "Cases": {
+    "title": "Projects",
+    "intro": "The problem, the solution and the most interesting technical decision in each one.",
+    "problem": "The problem",
+    "solution": "The solution",
+    "challenge": "The technical challenge",
+    "flow": "How it works, in order"
+  },
+  "Galaxies": {
+    "health": {
+      "name": "Health",
+      "description": "Systems for people who care for others and for themselves."
+    },
+    "daily": {
+      "name": "Everyday life",
+      "description": "Tools for keeping money and conversations organized."
+    },
+    "content": {
+      "name": "Content",
+      "description": "Places to learn and to discover something new."
+    }
+  },
+  "Projects": {
+    "physioflow": {
+      "status": "In production for a real client",
+      "summary": "Clinic management for physiotherapists: patients, schedule, progress notes and billing.",
+      "problem": "An independent physiotherapist needed patients, schedule, records and payments in one place.",
+      "solution": "A web system where each treatment becomes a protocol split into cycles. Completing a session moves the cycle forward automatically, and undoing it returns to the right point. Each professional sees only their own patients.",
+      "challenge": "The server runs on universal time (UTC). After 9 pm in Brazil it is already the next day there, so the dashboard showed the wrong schedule. The fix was a clinic clock, covered by tests, that works out the right day before querying the database.",
+      "steps": [
+        "Patient record",
+        "Assessment",
+        "Treatment cycles",
+        "Scheduled sessions",
+        "Monthly closing"
+      ]
+    },
+    "crazy-training": {
+      "status": "In development",
+      "summary": "Daily workouts in the phone browser, with AI reading the plan from a PDF.",
+      "problem": "Trainers often send workout plans as PDFs. Typing every exercise, set and rest time into an app is slow.",
+      "solution": "The user uploads the PDF, AI builds the program, and nothing is saved before review. During the workout, the app brings back the last loads and times the rest. Data stays on the device and syncs with the account.",
+      "challenge": "AI can make things up, such as a video link. So the server extracts the links from the PDF first and drops any address that is not there. The answer must also follow a fixed format, checked by code.",
+      "steps": [
+        "PDF plan",
+        "Links extracted",
+        "AI organizes",
+        "User reviews",
+        "Workout ready"
+      ]
+    },
+    "psicoflow": {
+      "status": "Study project",
+      "summary": "Practice management for psychologists: patients, appointments and clinical records.",
+      "problem": "Psychological care involves registration, appointments and records, which lose meaning when kept apart.",
+      "solution": "An API with login and a web interface. The appointment links patient and professional, and each one has at most one record, with summary, goals and notes.",
+      "challenge": "Organizing the code so it can grow without becoming a single block. The core lives in its own layer, apart from the database and the routes, with repositories connecting them.",
+      "steps": [
+        "Login",
+        "Patient",
+        "Appointment",
+        "Clinical record"
+      ]
+    },
+    "financemove": {
+      "status": "Live MVP",
+      "summary": "Personal finance with accounts, card bills, installments, recurring entries and budgets.",
+      "problem": "Knowing how much you owe on a card is harder than it looks: an installment purchase affects several months, and each card closes on a different day.",
+      "solution": "An app that spreads installments over the right bills, posts recurring entries and compares spending with each category budget.",
+      "challenge": "If a card closes on the 25th and is due on the 2nd, the September bill closes in August. That rule lives in a single place, used by both modules that need it, with tests that include the turn of the year.",
+      "steps": [
+        "Card purchase",
+        "Installments",
+        "Right bill",
+        "Budget",
+        "Monthly dashboard"
+      ]
+    },
+    "zapzap": {
+      "status": "Study project",
+      "summary": "A dashboard to follow and answer WhatsApp conversations from its own database.",
+      "problem": "People with more than one WhatsApp number have to switch between them and have no history in a database they can query.",
+      "solution": "A number connects through a QR code. A server fetches conversations through the Evolution API, stores them in PostgreSQL and shows them on a chat screen that also sends messages.",
+      "challenge": "The sync runs many times and must not duplicate messages. Every record has a unique key: if it exists it is updated, otherwise it is created. An error in one number does not stop the others.",
+      "steps": [
+        "WhatsApp",
+        "Evolution API",
+        "Sync",
+        "Own database",
+        "Chat screen"
+      ]
+    },
+    "lab-tech": {
+      "status": "Under construction",
+      "summary": "An open platform for learning tech from scratch, with scenes that show data moving.",
+      "problem": "Beginners read about memory, code and networks but cannot see what happens inside.",
+      "solution": "Each lesson has an isometric scene where a data packet travels step by step, next to the matching code.",
+      "challenge": "Keeping lessons easy to create and hard to break. Content lives in JSON files, apart from the site, and a checker validates each one before publishing. Pages are generated ahead of time, with no server needed.",
+      "steps": [
+        "Track",
+        "Lesson",
+        "Animated scene",
+        "Code alongside",
+        "Review"
+      ]
+    },
+    "flixfilme": {
+      "status": "Live",
+      "summary": "A catalog of movies in theaters with details, trailers and a favorites list.",
+      "problem": "The first version was an old React app whose interface and structure needed rebuilding.",
+      "solution": "The catalog was rebuilt in Next.js. Data comes from the TMDB API, and favorites are saved in the browser, with no account needed.",
+      "challenge": "Deciding what runs on the server and what runs in the browser. The movie page is built on the server, and only the favorite button, which depends on the user, runs in the browser.",
+      "steps": [
+        "In theaters",
+        "Details",
+        "Trailer",
+        "Favorites"
+      ]
     }
   },
   "NotFound": {
