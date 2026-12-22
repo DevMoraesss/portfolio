@@ -11,3 +11,5 @@ next-env.d.ts
 # notas locais, fora do repositorio publico
 /PLANO.md
 /.claude/
+/AGENTS.md
+/CLAUDE.md

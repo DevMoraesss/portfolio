@@ -4,20 +4,20 @@
 
 :root {
   color-scheme: dark;
-  --background: #0b1120;
-  --foreground: #e6edf7;
-  --muted: #9fb0c8;
-  --border: #24314a;
-  --accent: #5eead4;
+  --background: #08070a;
+  --foreground: #f2ede4;
+  --muted: #a8a197;
+  --border: #2f2b2c;
+  --accent: #ffb547;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-  --accent: #0f766e;
+  --background: #e4e8ea;
+  --foreground: #14181c;
+  --muted: #4a5258;
+  --border: #b4bcc1;
+  --accent: #a33c08;
 }
 
 @theme inline {
@@ -26,16 +26,42 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
-  --font-sans: var(--font-geist);
+  --font-sans: var(--font-archivo);
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
+  }
+
+  /* O dedo na vertical continua rolando a página; na horizontal, gira a cena. */
+  canvas {
+    touch-action: pan-y;
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+}
+
+@utility wide {
+  font-stretch: 122%;
+}
+
+@utility link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
   }
 }

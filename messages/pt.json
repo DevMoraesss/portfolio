@@ -6,11 +6,191 @@
   "Header": {
     "skip": "Pular para o conteúdo",
     "language": "Idioma",
-    "toggleTheme": "Alternar entre tema claro e escuro"
+    "toggleTheme": "Alternar entre tema claro e escuro",
+    "menu": "Menu",
+    "about": "Quem sou eu",
+    "projects": "Projetos",
+    "contact": "Contato"
   },
   "Hero": {
     "role": "Desenvolvedor Full-stack",
-    "availability": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP"
+    "availability": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP",
+    "start": "Conhecer o Juan",
+    "read": "Ver os projetos",
+    "universe": "Universo",
+    "path": "Onde você está",
+    "map": "Mapa do universo",
+    "explain": "Ler tudo em uma página",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "live": "Abrir o site",
+    "code": "Ver o código",
+    "hintTouch": "Toque em uma galáxia, planeta ou estrela. Deslize para o lado para girar.",
+    "hintMouse": "Clique para viajar, arraste para girar. As setas seguem a visita e Esc volta.",
+    "explore": "Explorar",
+    "projects": "Projetos"
+  },
+  "Cases": {
+    "title": "Projetos",
+    "intro": "O problema, a solução e a decisão técnica mais interessante de cada um."
+  },
+  "Stops": {
+    "problem": "O problema",
+    "solution": "A solução",
+    "features": "O que foi feito",
+    "flow": "Como funciona",
+    "challenge": "O desafio técnico",
+    "stack": "Tecnologias"
+  },
+  "Me": {
+    "name": "Quem sou eu",
+    "summary": "Desenvolvedor full-stack em Campinas. Cada planeta desta galáxia conta uma parte da minha história.",
+    "about": {
+      "title": "Sobre mim",
+      "paragraphs": [
+        "Sou o Juan, desenvolvedor full-stack de Campinas. Construo sistemas corporativos, automações e APIs, do banco de dados até a tela.",
+        "Meu trabalho de conclusão de curso virou um sistema que uma fisioterapeuta usa de verdade. Também crio projetos próprios de finanças, comunicação e ensino de tecnologia.",
+        "Estou sempre estudando arquitetura de software, código limpo e inglês."
+      ]
+    },
+    "experience": {
+      "title": "Experiência",
+      "role": "Desenvolvedor Full-stack em sistemas corporativos",
+      "items": [
+        "Trabalho em plataformas corporativas com C# (.NET 8), Node.js, Angular e PostgreSQL.",
+        "Construí uma automação com .NET e Playwright que transformou um dia inteiro de processos manuais em minutos de execução automática."
+      ]
+    },
+    "skills": {
+      "title": "Skills",
+      "groups": {
+        "back": "Back-end",
+        "front": "Front-end",
+        "data": "Dados",
+        "delivery": "Entrega",
+        "practices": "Qualidade e IA"
+      },
+      "usedIn": "Usei em"
+    },
+    "education": {
+      "title": "Formação",
+      "course": "Ciência da Computação",
+      "date": "Conclusão em dezembro de 2026",
+      "capstone": "Trabalho de conclusão: PhysioFlow, um sistema de gestão clínica feito para uma cliente real.",
+      "english": "Inglês: básico, em evolução."
+    },
+    "contact": {
+      "title": "Contato",
+      "text": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP.",
+      "email": "E-mail"
+    }
+  },
+  "Projects": {
+    "physioflow": {
+      "status": "Em produção para uma cliente real",
+      "summary": "Gestão clínica para fisioterapeutas: pacientes, agenda, evoluções e financeiro.",
+      "problem": "Uma fisioterapeuta autônoma precisava reunir em um só lugar os pacientes, a agenda, os prontuários e os pagamentos.",
+      "solution": "Um sistema web em que cada tratamento vira um protocolo dividido em ciclos. Concluir uma sessão avança o ciclo sozinho, e desfazer volta ao ponto certo. Cada profissional vê só os próprios pacientes.",
+      "challenge": "O servidor trabalha no horário universal (UTC). Depois das 21h no Brasil, lá já é o dia seguinte, e o painel mostrava a agenda errada. A solução foi um relógio do consultório, coberto por testes, que descobre o dia certo antes de consultar o banco.",
+      "steps": [
+        "Cadastro do paciente",
+        "Avaliação",
+        "Protocolo em ciclos",
+        "Sessões na agenda",
+        "Fechamento do mês"
+      ],
+      "features": [
+        "Cadastro de pacientes, com responsáveis para menores de idade",
+        "Agenda em calendário",
+        "Avaliações, evoluções e protocolos com ciclos",
+        "Pagamento por sessão, semana, quinzena ou mês",
+        "Anexos de exames e laudos",
+        "Painel com o dia e alertas"
+      ]
+    },
+    "financemove": {
+      "status": "MVP no ar",
+      "summary": "Finanças pessoais com contas, faturas de cartão, parcelas, recorrências e orçamento.",
+      "problem": "Saber quanto se deve no cartão é mais difícil do que parece: uma compra parcelada pesa em vários meses, e cada cartão fecha em um dia.",
+      "solution": "Um app que distribui as parcelas pelas faturas certas, lança as contas recorrentes e compara os gastos com o orçamento de cada categoria.",
+      "challenge": "Se o cartão fecha dia 25 e vence dia 2, a fatura de setembro fecha em agosto. Essa regra ficou em um único lugar, usado pelos dois módulos que precisam dela, com testes inclusive para a virada do ano.",
+      "steps": [
+        "Compra no cartão",
+        "Parcelas",
+        "Fatura certa",
+        "Orçamento",
+        "Painel do mês"
+      ],
+      "features": [
+        "Contas e transferências",
+        "Cartão com fatura e limite",
+        "Compras parceladas",
+        "Contas recorrentes lançadas sozinhas",
+        "Orçamento por categoria",
+        "Exportação dos lançamentos"
+      ]
+    },
+    "zapzap": {
+      "status": "Projeto de estudo",
+      "summary": "Painel para acompanhar e responder conversas do WhatsApp a partir de um banco próprio.",
+      "problem": "Quem usa mais de um número de WhatsApp precisa alternar entre eles e não tem o histórico em um banco que possa consultar.",
+      "solution": "O número é conectado por QR code. Um servidor busca as conversas pela Evolution API, guarda tudo no PostgreSQL e mostra em uma tela de chat, que também envia mensagens.",
+      "challenge": "A sincronização roda várias vezes e não pode duplicar mensagens. Cada registro tem uma chave única: se já existe, é atualizado; se não, é criado. Um erro em um número não interrompe os outros.",
+      "steps": [
+        "WhatsApp",
+        "Evolution API",
+        "Sincronização",
+        "Banco próprio",
+        "Tela de chat"
+      ],
+      "features": [
+        "Conexão do número por QR code",
+        "Mais de um número no mesmo painel",
+        "Lista de conversas e histórico",
+        "Envio de mensagens de texto",
+        "Sincronização com banco próprio"
+      ]
+    },
+    "lab-tech": {
+      "status": "Em construção",
+      "summary": "Plataforma aberta para aprender tecnologia do zero, com cenas que mostram os dados se movendo.",
+      "problem": "Quem está começando lê sobre memória, código e redes, mas não consegue ver o que acontece lá dentro.",
+      "solution": "Cada lição tem uma cena isométrica em que um pacote de dados percorre o caminho, passo a passo, ao lado do código correspondente.",
+      "challenge": "Manter as lições fáceis de criar e difíceis de quebrar. O conteúdo fica em arquivos JSON, separado do site, e um verificador confere cada um antes da publicação. As páginas já saem prontas, sem depender de servidor.",
+      "steps": [
+        "Trilha",
+        "Lição",
+        "Cena animada",
+        "Código ao lado",
+        "Revisão"
+      ],
+      "features": [
+        "Trilhas divididas em etapas",
+        "Lições com cena animada passo a passo",
+        "Código em C#, Python, C++, TypeScript e Java",
+        "Guia para preparar o ambiente",
+        "Progresso salvo e página de revisões"
+      ]
+    },
+    "flixfilme": {
+      "status": "No ar",
+      "summary": "Catálogo de filmes em cartaz com detalhes, trailer e lista de favoritos.",
+      "problem": "A primeira versão era uma aplicação React antiga, com interface e estrutura que precisavam ser refeitas.",
+      "solution": "O catálogo foi reconstruído em Next.js. Os dados vêm da API do TMDB, e a lista de favoritos fica salva no navegador, sem precisar de conta.",
+      "challenge": "Decidir o que roda no servidor e o que roda no navegador. A página do filme é montada no servidor, e só o botão de favoritar, que depende da pessoa, roda no navegador.",
+      "steps": [
+        "Filmes em cartaz",
+        "Detalhes",
+        "Trailer",
+        "Favoritos"
+      ],
+      "features": [
+        "Filmes em cartaz",
+        "Página do filme com detalhes e trailer",
+        "Lista de favoritos",
+        "Layout para celular, tablet e computador"
+      ]
+    }
   },
   "NotFound": {
     "title": "Página não encontrada",

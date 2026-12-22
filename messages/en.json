@@ -6,11 +6,191 @@
   "Header": {
     "skip": "Skip to content",
     "language": "Language",
-    "toggleTheme": "Toggle light and dark theme"
+    "toggleTheme": "Toggle light and dark theme",
+    "menu": "Menu",
+    "about": "Who I am",
+    "projects": "Projects",
+    "contact": "Contact"
   },
   "Hero": {
     "role": "Full-stack Developer",
-    "availability": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil"
+    "availability": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil",
+    "start": "Meet Juan",
+    "read": "See the projects",
+    "universe": "Universe",
+    "path": "Where you are",
+    "map": "Universe map",
+    "explain": "Read it all on one page",
+    "previous": "Previous",
+    "next": "Next",
+    "live": "Open the site",
+    "code": "View the code",
+    "hintTouch": "Tap a galaxy, planet or star. Swipe sideways to rotate.",
+    "hintMouse": "Click to travel, drag to rotate. Arrow keys follow the tour and Esc goes back.",
+    "explore": "Explore",
+    "projects": "Projects"
+  },
+  "Cases": {
+    "title": "Projects",
+    "intro": "The problem, the solution and the most interesting technical decision in each one."
+  },
+  "Stops": {
+    "problem": "The problem",
+    "solution": "The solution",
+    "features": "What was built",
+    "flow": "How it works",
+    "challenge": "The technical challenge",
+    "stack": "Technologies"
+  },
+  "Me": {
+    "name": "Who I am",
+    "summary": "Full-stack developer in Campinas, Brazil. Each planet in this galaxy tells a part of my story.",
+    "about": {
+      "title": "About me",
+      "paragraphs": [
+        "I'm Juan, a full-stack developer from Campinas, Brazil. I build corporate systems, automations and APIs, from the database to the screen.",
+        "My capstone project became a system that a physiotherapist actually uses. I also create my own projects for finance, messaging and teaching technology.",
+        "I am always studying software architecture, clean code and English."
+      ]
+    },
+    "experience": {
+      "title": "Experience",
+      "role": "Full-stack Developer on corporate systems",
+      "items": [
+        "I work on corporate platforms with C# (.NET 8), Node.js, Angular and PostgreSQL.",
+        "I built an automation with .NET and Playwright that turned a full workday of manual processes into minutes of automatic execution."
+      ]
+    },
+    "skills": {
+      "title": "Skills",
+      "groups": {
+        "back": "Back-end",
+        "front": "Front-end",
+        "data": "Data",
+        "delivery": "Delivery",
+        "practices": "Quality and AI"
+      },
+      "usedIn": "Used in"
+    },
+    "education": {
+      "title": "Education",
+      "course": "Computer Science",
+      "date": "Graduating in December 2026",
+      "capstone": "Capstone: PhysioFlow, a clinic management system built for a real client.",
+      "english": "English: basic, currently improving."
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil.",
+      "email": "Email"
+    }
+  },
+  "Projects": {
+    "physioflow": {
+      "status": "In production for a real client",
+      "summary": "Clinic management for physiotherapists: patients, schedule, progress notes and billing.",
+      "problem": "An independent physiotherapist needed patients, schedule, records and payments in one place.",
+      "solution": "A web system where each treatment becomes a protocol split into cycles. Completing a session moves the cycle forward automatically, and undoing it returns to the right point. Each professional sees only their own patients.",
+      "challenge": "The server runs on universal time (UTC). After 9 pm in Brazil it is already the next day there, so the dashboard showed the wrong schedule. The fix was a clinic clock, covered by tests, that works out the right day before querying the database.",
+      "steps": [
+        "Patient record",
+        "Assessment",
+        "Treatment cycles",
+        "Scheduled sessions",
+        "Monthly closing"
+      ],
+      "features": [
+        "Patient records, with guardians for minors",
+        "Calendar schedule",
+        "Assessments, progress notes and treatment cycles",
+        "Payment per session, week, fortnight or month",
+        "Exam and report attachments",
+        "Dashboard with the day and alerts"
+      ]
+    },
+    "financemove": {
+      "status": "Live MVP",
+      "summary": "Personal finance with accounts, card bills, installments, recurring entries and budgets.",
+      "problem": "Knowing how much you owe on a card is harder than it looks: an installment purchase affects several months, and each card closes on a different day.",
+      "solution": "An app that spreads installments over the right bills, posts recurring entries and compares spending with each category budget.",
+      "challenge": "If a card closes on the 25th and is due on the 2nd, the September bill closes in August. That rule lives in a single place, used by both modules that need it, with tests that include the turn of the year.",
+      "steps": [
+        "Card purchase",
+        "Installments",
+        "Right bill",
+        "Budget",
+        "Monthly dashboard"
+      ],
+      "features": [
+        "Accounts and transfers",
+        "Cards with bills and limits",
+        "Installment purchases",
+        "Recurring bills posted automatically",
+        "Budget by category",
+        "Transaction export"
+      ]
+    },
+    "zapzap": {
+      "status": "Study project",
+      "summary": "A dashboard to follow and answer WhatsApp conversations from its own database.",
+      "problem": "People with more than one WhatsApp number have to switch between them and have no history in a database they can query.",
+      "solution": "A number connects through a QR code. A server fetches conversations through the Evolution API, stores them in PostgreSQL and shows them on a chat screen that also sends messages.",
+      "challenge": "The sync runs many times and must not duplicate messages. Every record has a unique key: if it exists it is updated, otherwise it is created. An error in one number does not stop the others.",
+      "steps": [
+        "WhatsApp",
+        "Evolution API",
+        "Sync",
+        "Own database",
+        "Chat screen"
+      ],
+      "features": [
+        "Number connection through a QR code",
+        "More than one number in the same dashboard",
+        "Conversation list and history",
+        "Text message sending",
+        "Sync with its own database"
+      ]
+    },
+    "lab-tech": {
+      "status": "Under construction",
+      "summary": "An open platform for learning tech from scratch, with scenes that show data moving.",
+      "problem": "Beginners read about memory, code and networks but cannot see what happens inside.",
+      "solution": "Each lesson has an isometric scene where a data packet travels step by step, next to the matching code.",
+      "challenge": "Keeping lessons easy to create and hard to break. Content lives in JSON files, apart from the site, and a checker validates each one before publishing. Pages are generated ahead of time, with no server needed.",
+      "steps": [
+        "Track",
+        "Lesson",
+        "Animated scene",
+        "Code alongside",
+        "Review"
+      ],
+      "features": [
+        "Tracks split into stages",
+        "Lessons with a step-by-step animated scene",
+        "Code in C#, Python, C++, TypeScript and Java",
+        "Guide for setting up your environment",
+        "Saved progress and a review page"
+      ]
+    },
+    "flixfilme": {
+      "status": "Live",
+      "summary": "A catalog of movies in theaters with details, trailers and a favorites list.",
+      "problem": "The first version was an old React app whose interface and structure needed rebuilding.",
+      "solution": "The catalog was rebuilt in Next.js. Data comes from the TMDB API, and favorites are saved in the browser, with no account needed.",
+      "challenge": "Deciding what runs on the server and what runs in the browser. The movie page is built on the server, and only the favorite button, which depends on the user, runs in the browser.",
+      "steps": [
+        "In theaters",
+        "Details",
+        "Trailer",
+        "Favorites"
+      ],
+      "features": [
+        "Movies in theaters",
+        "Movie page with details and trailer",
+        "Favorites list",
+        "Layout for phone, tablet and desktop"
+      ]
+    }
   },
   "NotFound": {
     "title": "Page not found",
