@@ -8,6 +8,7 @@
     "language": "Language",
     "toggleTheme": "Toggle light and dark theme",
     "menu": "Menu",
+    "universe": "Universe",
     "about": "Who I am",
     "projects": "Projects",
     "contact": "Contact"
@@ -21,18 +22,22 @@
     "path": "Where you are",
     "map": "Universe map",
     "explain": "Read it all on one page",
+    "controls": "Universe navigation",
+    "back": "Back",
+    "position": "{position} of {total}",
     "previous": "Previous",
     "next": "Next",
     "live": "Open the site",
     "code": "View the code",
     "hintTouch": "Tap a galaxy, planet or star. Swipe sideways to rotate.",
-    "hintMouse": "Click to travel, drag to rotate. Arrow keys follow the tour and Esc goes back.",
+    "hintMouse": "Click to travel and drag to rotate. On the keyboard: arrows for previous and next, Esc to go back.",
     "explore": "Explore",
     "projects": "Projects"
   },
   "Cases": {
     "title": "Projects",
-    "intro": "The problem, the solution and the most interesting technical decision in each one."
+    "intro": "The problem, the solution and the most interesting technical decision in each one.",
+    "back": "See it in the universe"
   },
   "Stops": {
     "problem": "The problem",

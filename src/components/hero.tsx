@@ -3,8 +3,8 @@
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Panel, Trail, UniverseMap } from "./panels";
-import { findPlace, pathOf, tour } from "@/content/universe";
+import { Controls, Panel, Trail, UniverseMap } from "./panels";
+import { findPlace, neighborsOf, parentOf, pathOf } from "@/content/universe";
 
 const Scene = dynamic(() => import("./universe/scene"), { ssr: false });
 
@@ -67,34 +67,42 @@ export function Hero() {
       const hash = window.location.hash.slice(1);
       if (findPlace(hash).galaxy || hash === "universe") section.current?.scrollIntoView();
     };
+    // Clicar no link do lugar em que já se está não muda o endereço, então a volta à cena é feita aqui.
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (link?.hash && link.hash === window.location.hash) onHash();
+    };
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+    };
   }, []);
 
   useEffect(() => {
     if (!visible) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key === "Escape" && place.galaxy) return travel(place.stop ? place.galaxy.id : "universe");
-      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-      if (!step) return;
-      const index = tour.indexOf(place);
-      const next = index < 0 && step < 0 ? tour.length - 1 : (index + step + tour.length) % tour.length;
-      travel(pathOf(tour[next]));
+      const parent = parentOf(place);
+      const { previous, next } = neighborsOf(place);
+      if (event.key === "Escape" && parent) travel(pathOf(parent));
+      if (event.key === "ArrowLeft") travel(pathOf(previous));
+      if (event.key === "ArrowRight") travel(pathOf(next));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [place, visible]);
 
   return (
-    <section ref={section} className="relative isolate flex min-h-dvh flex-col justify-end overflow-hidden">
+    <section ref={section} className="relative isolate flex min-h-dvh flex-col justify-end overflow-clip">
       <div className="absolute inset-x-0 top-0 -z-10 h-dvh lg:h-full">
         {show3d && <Scene place={place} onTravel={travel} light={light} still={still} visible={visible} />}
         <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background from-35% to-transparent to-55% lg:bg-linear-to-r lg:from-26% lg:to-50%" />
       </div>
 
       {/* Só os links e botões recebem o clique: o resto passa direto para a cena. */}
-      <div className="pointer-events-none mx-auto w-full max-w-7xl px-6 pt-[50vh] pb-8 lg:pt-24 [&_a]:pointer-events-auto">
+      <div className="pointer-events-none mx-auto w-full max-w-7xl px-6 pt-[50vh] pb-4 lg:pt-24 [&_a]:pointer-events-auto">
         <div className="max-w-md">
           <Trail place={place} />
           <div aria-live="polite">
@@ -109,6 +117,7 @@ export function Hero() {
           </p>
         )}
       </div>
+      <Controls place={place} />
     </section>
   );
 }

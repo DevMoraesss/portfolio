@@ -129,7 +129,7 @@ export function MeSection() {
   const rows: JuanStop[] = ["about", "experience", "skills", "education", "contact"];
 
   return (
-    <section id="about" className="mx-auto w-full max-w-7xl scroll-mt-8 px-6 pt-20">
+    <section id="about" className="mx-auto w-full max-w-7xl scroll-mt-16 px-6 pt-20">
       <h2 className="mb-10 text-5xl font-bold tracking-tight wide">{t("name")}</h2>
       {rows.map((stop) => (
         <div key={stop} className="border-t border-border py-10 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-16">

@@ -8,6 +8,7 @@
     "language": "Idioma",
     "toggleTheme": "Alternar entre tema claro e escuro",
     "menu": "Menu",
+    "universe": "Universo",
     "about": "Quem sou eu",
     "projects": "Projetos",
     "contact": "Contato"
@@ -21,18 +22,22 @@
     "path": "Onde você está",
     "map": "Mapa do universo",
     "explain": "Ler tudo em uma página",
+    "controls": "Navegação do universo",
+    "back": "Voltar",
+    "position": "{position} de {total}",
     "previous": "Anterior",
     "next": "Próximo",
     "live": "Abrir o site",
     "code": "Ver o código",
     "hintTouch": "Toque em uma galáxia, planeta ou estrela. Deslize para o lado para girar.",
-    "hintMouse": "Clique para viajar, arraste para girar. As setas seguem a visita e Esc volta.",
+    "hintMouse": "Clique para viajar e arraste para girar. No teclado: setas para anterior e próximo, Esc para voltar.",
     "explore": "Explorar",
     "projects": "Projetos"
   },
   "Cases": {
     "title": "Projetos",
-    "intro": "O problema, a solução e a decisão técnica mais interessante de cada um."
+    "intro": "O problema, a solução e a decisão técnica mais interessante de cada um.",
+    "back": "Ver no universo"
   },
   "Stops": {
     "problem": "O problema",

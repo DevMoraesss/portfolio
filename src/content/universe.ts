@@ -127,8 +127,8 @@ export const pathOf = (place: Place) =>
 
 const nowhere: Place = { galaxy: null, stop: null };
 
-/** Todas as paradas, em ordem: é o caminho das setas e do anterior/próximo. */
-export const tour: readonly Place[] = [
+/** Todos os lugares que podem ser visitados. */
+const tour: readonly Place[] = [
   { galaxy: juan, stop: null },
   ...juan.stops.map(({ id }): Place => ({ galaxy: juan, stop: id })),
   ...projects.flatMap((project): Place[] => [
@@ -140,3 +140,30 @@ export const tour: readonly Place[] = [
 const places = new Map(tour.map((place) => [pathOf(place), place]));
 
 export const findPlace = (path: string): Place => places.get(path) ?? nowhere;
+
+/** Um nível acima: do planeta ou estrela para a galáxia, e da galáxia para o universo. */
+export const parentOf = (place: Place): Place | null =>
+  place.galaxy ? findPlace(place.stop ? place.galaxy.id : "") : null;
+
+/**
+ * Anterior e próximo no mesmo nível: entre galáxias, ou entre as partes de uma galáxia.
+ * Nas pontas de uma galáxia, o anterior volta para a visão geral dela e o próximo segue para a galáxia seguinte.
+ */
+export function neighborsOf(place: Place) {
+  const all = tour.filter(({ stop }) => !stop);
+  const at = all.findIndex(({ galaxy }) => galaxy === place.galaxy);
+  const nextGalaxy = all[(at + 1) % all.length];
+  if (!place.galaxy) return { previous: all[all.length - 1], next: nextGalaxy, position: 0, total: all.length };
+  if (!place.stop) {
+    return { previous: all[(at - 1 + all.length) % all.length], next: nextGalaxy, position: at + 1, total: all.length };
+  }
+
+  const parts = tour.filter(({ galaxy, stop }) => galaxy === place.galaxy && stop);
+  const index = parts.indexOf(place);
+  return {
+    previous: parts[index - 1] ?? findPlace(place.galaxy.id),
+    next: parts[index + 1] ?? nextGalaxy,
+    position: index + 1,
+    total: parts.length,
+  };
+}

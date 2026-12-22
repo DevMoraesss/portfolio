@@ -6,10 +6,11 @@ import { MeContent } from "./me";
 import {
   findPlace,
   juan,
+  neighborsOf,
+  parentOf,
   pathOf,
   projects,
   projectStops,
-  tour,
   type Juan,
   type JuanStop,
   type Place,
@@ -77,10 +78,10 @@ function UniversePanel() {
 
 function StopLinks({ galaxy, stops }: { galaxy: Juan | Project; stops: readonly { id: string; name: string }[] }) {
   return (
-    <ul className="mt-6 grid grid-cols-2 gap-x-6 border-t border-border pt-3">
+    <ul className="mt-6 grid grid-cols-2 gap-2">
       {stops.map(({ id, name }) => (
         <li key={id}>
-          <a href={`#${galaxy.id}/${id}`} className="block py-1.5 font-medium hover:text-accent">
+          <a href={`#${galaxy.id}/${id}`} className="flex h-full items-center border border-border bg-background px-3 py-2.5 font-medium hover:border-accent hover:text-accent">
             {name}
           </a>
         </li>
@@ -155,38 +156,54 @@ function StopPanel({ place }: { place: Place }) {
   );
 }
 
-function Steps({ place }: { place: Place }) {
+const controlButton =
+  "flex min-h-12 min-w-0 flex-1 items-center gap-2 border border-border bg-background px-3 py-2 text-sm font-medium hover:border-accent hover:text-accent sm:flex-none sm:px-4";
+
+/** Barra fixa da visita: voltar um nível, anterior e próximo, sempre no mesmo lugar da tela. */
+export function Controls({ place }: { place: Place }) {
   const t = useTranslations("Hero");
   const nameOf = usePlaceName();
-  const index = tour.indexOf(place);
-  const previous = tour[index - 1] ?? findPlace("");
-  const next = tour[index + 1] ?? findPlace("");
-  // Ao mudar de galáxia, "Tecnologias" sozinho não diz de qual projeto: mostra o nome da galáxia.
-  const label = (other: Place) =>
-    nameOf(other.galaxy && other.galaxy !== place.galaxy ? findPlace(other.galaxy.id) : other);
+  const parent = parentOf(place);
+  const { previous, next, position, total } = neighborsOf(place);
 
   return (
-    <p className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a href={`#${pathOf(next)}`} className={mainAction}>
-        <span className="sr-only">{t("next")}: </span>
-        {label(next)} →
-      </a>
-      <a href={`#${pathOf(previous)}`} className={quietAction}>
-        ← <span className="sr-only">{t("previous")}: </span>
-        {label(previous)}
-      </a>
-    </p>
+    <nav aria-label={t("controls")} className="pointer-events-none sticky bottom-0 z-10 mx-auto w-full max-w-7xl px-3 pb-3 max-sm:pointer-events-auto max-sm:bg-background max-sm:pt-2 sm:px-6 sm:pb-6">
+      <div className="flex items-stretch gap-2 [&_a]:pointer-events-auto">
+        {parent && (
+          <a href={`#${pathOf(parent)}`} className={controlButton}>
+            <span aria-hidden="true">↑</span>
+            <span className="min-w-0">
+              <span className="block">{t("back")}</span>
+              <span className="block truncate text-xs text-muted">{nameOf(parent)}</span>
+            </span>
+          </a>
+        )}
+        <a href={`#${pathOf(previous)}`} className={`${controlButton} sm:ml-auto`}>
+          <span aria-hidden="true">←</span>
+          <span className="min-w-0">
+            <span className="block">{t("previous")}</span>
+            <span className="block truncate text-xs text-muted">{nameOf(previous)}</span>
+          </span>
+        </a>
+        {position > 0 && (
+          <p className="hidden items-center px-2 text-sm text-muted sm:flex">{t("position", { position, total })}</p>
+        )}
+        <a href={`#${pathOf(next)}`} className={`${controlButton} justify-end text-right`}>
+          <span className="min-w-0">
+            <span className="block">{t("next")}</span>
+            <span className="block truncate text-xs text-muted">{nameOf(next)}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
   );
 }
 
 export function Panel({ place }: { place: Place }) {
   if (!place.galaxy) return <UniversePanel />;
-  return (
-    <>
-      {place.stop ? <StopPanel place={place} /> : place.galaxy.kind === "juan" ? <JuanPanel /> : <ProjectPanel project={place.galaxy} />}
-      <Steps place={place} />
-    </>
-  );
+  if (place.stop) return <StopPanel place={place} />;
+  return place.galaxy.kind === "juan" ? <JuanPanel /> : <ProjectPanel project={place.galaxy} />;
 }
 
 export function UniverseMap({ place }: { place: Place }) {
