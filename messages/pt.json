@@ -49,7 +49,7 @@
       "title": "Sobre mim",
       "paragraphs": [
         "Sou o Juan, desenvolvedor full-stack de Campinas. Construo sistemas corporativos, automações e APIs, do banco de dados até a tela.",
-        "Meu trabalho de conclusão de curso virou um sistema que uma fisioterapeuta usa de verdade. Também crio projetos próprios para treino, finanças e ensino de tecnologia.",
+        "Meu trabalho de conclusão de curso virou um sistema que uma fisioterapeuta usa de verdade. Também crio projetos próprios de finanças, comunicação e ensino de tecnologia.",
         "Estou sempre estudando arquitetura de software, código limpo e inglês."
       ]
     },
@@ -106,49 +106,6 @@
         "Pagamento por sessão, semana, quinzena ou mês",
         "Anexos de exames e laudos",
         "Painel com o dia e alertas"
-      ]
-    },
-    "crazy-training": {
-      "status": "Em desenvolvimento",
-      "summary": "Treino do dia no navegador do celular, com a ficha em PDF lida por IA.",
-      "problem": "A ficha do treinador costuma chegar em PDF. Passar cada exercício, série e descanso para um aplicativo à mão é demorado.",
-      "solution": "A pessoa envia o PDF, a IA monta o programa e nada é salvo antes da revisão. Durante o treino, o app traz as cargas da última vez e conta o descanso. Os dados ficam no aparelho e sincronizam com a conta.",
-      "challenge": "Uma IA pode inventar informação, como o link de um vídeo. Por isso o servidor extrai os links do PDF antes e descarta qualquer endereço que não esteja lá. A resposta também precisa seguir um formato fixo, conferido pelo código.",
-      "steps": [
-        "Ficha em PDF",
-        "Links extraídos",
-        "IA organiza",
-        "Pessoa revisa",
-        "Treino pronto"
-      ],
-      "features": [
-        "Treino do dia em rodízio, com a carga da última vez",
-        "Cronômetro de descanso e resumo no fim",
-        "Editor de treinos com busca de exercícios em português",
-        "Importação da ficha por PDF ou CSV",
-        "Calendário com corrida, natação e outras atividades",
-        "Diário alimentar com metas"
-      ]
-    },
-    "psicoflow": {
-      "status": "Projeto de estudo",
-      "summary": "Gestão de atendimentos para psicólogos: pacientes, consultas e prontuários.",
-      "problem": "O atendimento psicológico envolve cadastro, consulta e prontuário, que perdem o sentido quando ficam separados.",
-      "solution": "Uma API com login e uma interface web. A consulta liga o paciente ao profissional, e cada consulta tem no máximo um prontuário, com resumo, objetivos e observações.",
-      "challenge": "Organizar o código para crescer sem virar um bloco só. As regras ficam em uma camada própria, separada do banco de dados e das rotas, com repositórios fazendo a ligação.",
-      "steps": [
-        "Login",
-        "Paciente",
-        "Consulta",
-        "Prontuário"
-      ],
-      "features": [
-        "Cadastro e login com token JWT",
-        "Perfis de acesso, com área de administrador",
-        "Cadastro de pacientes",
-        "Consultas com tipo e situação",
-        "Prontuário ligado à consulta",
-        "Ambientes separados com Docker"
       ]
     },
     "financemove": {

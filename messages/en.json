@@ -49,7 +49,7 @@
       "title": "About me",
       "paragraphs": [
         "I'm Juan, a full-stack developer from Campinas, Brazil. I build corporate systems, automations and APIs, from the database to the screen.",
-        "My capstone project became a system that a physiotherapist actually uses. I also create my own projects for fitness, finance and teaching technology.",
+        "My capstone project became a system that a physiotherapist actually uses. I also create my own projects for finance, messaging and teaching technology.",
         "I am always studying software architecture, clean code and English."
       ]
     },
@@ -106,49 +106,6 @@
         "Payment per session, week, fortnight or month",
         "Exam and report attachments",
         "Dashboard with the day and alerts"
-      ]
-    },
-    "crazy-training": {
-      "status": "In development",
-      "summary": "Daily workouts in the phone browser, with AI reading the plan from a PDF.",
-      "problem": "Trainers often send workout plans as PDFs. Typing every exercise, set and rest time into an app is slow.",
-      "solution": "The user uploads the PDF, AI builds the program, and nothing is saved before review. During the workout, the app brings back the last loads and times the rest. Data stays on the device and syncs with the account.",
-      "challenge": "AI can make things up, such as a video link. So the server extracts the links from the PDF first and drops any address that is not there. The answer must also follow a fixed format, checked by code.",
-      "steps": [
-        "PDF plan",
-        "Links extracted",
-        "AI organizes",
-        "User reviews",
-        "Workout ready"
-      ],
-      "features": [
-        "Rotating daily workout, with your last loads",
-        "Rest timer and a summary at the end",
-        "Workout editor with an exercise search in Portuguese",
-        "Plan import from PDF or CSV",
-        "Calendar with running, swimming and other activities",
-        "Food diary with goals"
-      ]
-    },
-    "psicoflow": {
-      "status": "Study project",
-      "summary": "Practice management for psychologists: patients, appointments and clinical records.",
-      "problem": "Psychological care involves registration, appointments and records, which lose meaning when kept apart.",
-      "solution": "An API with login and a web interface. The appointment links patient and professional, and each one has at most one record, with summary, goals and notes.",
-      "challenge": "Organizing the code so it can grow without becoming a single block. The core lives in its own layer, apart from the database and the routes, with repositories connecting them.",
-      "steps": [
-        "Login",
-        "Patient",
-        "Appointment",
-        "Clinical record"
-      ],
-      "features": [
-        "Sign-up and login with a JWT token",
-        "Access roles, with an administrator area",
-        "Patient registration",
-        "Appointments with type and status",
-        "Clinical record linked to the appointment",
-        "Separate environments with Docker"
       ]
     },
     "financemove": {
