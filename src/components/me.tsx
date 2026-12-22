@@ -19,16 +19,37 @@ function About() {
   );
 }
 
-function Experience() {
+type Job = { company: string; role: string; period?: string; summary: string; items: string[] };
+
+function Experience({ detailed }: { detailed: boolean }) {
   const t = useTranslations("Me.experience");
   return (
     <>
-      <p className="font-semibold">{t("role")}</p>
-      <ul className="mt-3 list-disc space-y-3 pl-5 marker:text-accent">
-        {(t.raw("items") as string[]).map((item) => (
-          <li key={item}>{item}</li>
+      <ol className={detailed ? "space-y-10" : "space-y-4 text-base leading-normal"}>
+        {(t.raw("jobs") as Job[]).map(({ company, role, period, summary, items }) => (
+          <li key={company}>
+            <p className={`font-semibold ${detailed ? "text-xl" : ""}`}>{company}</p>
+            <p className={detailed ? "" : "text-sm"}>{role}</p>
+            {period && <p className="text-sm text-muted">{period}</p>}
+            {detailed ? (
+              <ul className="mt-3 list-disc space-y-3 pl-5 marker:text-accent">
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-1 text-sm text-muted">{summary}</p>
+            )}
+          </li>
         ))}
-      </ul>
+      </ol>
+      {!detailed && (
+        <p className="mt-4 text-base">
+          <a href="#about-experience" className="link">
+            {t("more")}
+          </a>
+        </p>
+      )}
     </>
   );
 }
@@ -114,7 +135,7 @@ export function MeContent({ stop, detailed = false }: { stop: JuanStop; detailed
     case "about":
       return <About />;
     case "experience":
-      return <Experience />;
+      return <Experience detailed={detailed} />;
     case "skills":
       return <Skills detailed={detailed} />;
     case "education":
@@ -129,10 +150,10 @@ export function MeSection() {
   const rows: JuanStop[] = ["about", "experience", "skills", "education", "contact"];
 
   return (
-    <section id="about" className="mx-auto w-full max-w-7xl scroll-mt-8 px-6 pt-20">
+    <section id="about" className="mx-auto w-full max-w-7xl scroll-mt-16 px-6 pt-20">
       <h2 className="mb-10 text-5xl font-bold tracking-tight wide">{t("name")}</h2>
       {rows.map((stop) => (
-        <div key={stop} className="border-t border-border py-10 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-16">
+        <div key={stop} id={`about-${stop}`} className="scroll-mt-16 border-t border-border py-10 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-16">
           <h3 className="text-2xl font-bold tracking-tight wide">{t(`${stop}.title`)}</h3>
           <div className="mt-5 max-w-3xl text-lg leading-relaxed lg:mt-0">
             <MeContent stop={stop} detailed />

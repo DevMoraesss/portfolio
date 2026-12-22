@@ -2,40 +2,41 @@ import type { ProjectId } from "./universe";
 
 type Skill = { name: string; usedIn: readonly ProjectId[] };
 
-/** Cada skill aponta para os projetos em que foi usada. Lista vazia: usada só no trabalho ou em estudo. */
+/**
+ * Agrupadas pelo quanto o Juan usa cada uma, da principal para a que ele só conhece o básico.
+ * Cada skill aponta para os projetos em que foi usada. Lista vazia: usada só no trabalho ou em estudo.
+ */
 export const skills = {
-  back: [
-    { name: "C# (ASP.NET Core)", usedIn: ["physioflow", "financemove"] },
-    { name: "EF Core", usedIn: ["physioflow", "financemove"] },
+  work: [
+    { name: "C# / .NET", usedIn: ["physioflow", "financemove"] },
     { name: "Node.js", usedIn: [] },
-    { name: "NestJS", usedIn: [] },
-  ],
-  front: [
-    { name: "TypeScript", usedIn: ["physioflow", "lab-tech", "flixfilme"] },
     { name: "Angular", usedIn: ["lab-tech"] },
-    { name: "React", usedIn: ["financemove"] },
-    { name: "Next.js", usedIn: ["physioflow", "flixfilme"] },
-    { name: "Expo", usedIn: [] },
-    { name: "Tailwind", usedIn: ["physioflow", "flixfilme"] },
-  ],
-  data: [
+    { name: "TypeScript", usedIn: ["physioflow", "lab-tech", "flixfilme"] },
     { name: "PostgreSQL", usedIn: ["physioflow", "financemove"] },
-    { name: "Prisma", usedIn: [] },
-    { name: "Drizzle", usedIn: [] },
-    { name: "MongoDB", usedIn: [] },
+    { name: "Playwright", usedIn: [] },
+  ],
+  projects: [
+    { name: "Next.js", usedIn: ["physioflow", "flixfilme"] },
+    { name: "EF Core", usedIn: ["physioflow", "financemove"] },
+    { name: "Tailwind", usedIn: ["physioflow", "flixfilme"] },
+    { name: "Clean Architecture", usedIn: ["physioflow"] },
   ],
   delivery: [
     { name: "Docker", usedIn: ["physioflow", "financemove"] },
     { name: "GitHub Actions", usedIn: ["physioflow", "financemove", "lab-tech"] },
     { name: "Vercel", usedIn: ["physioflow", "financemove", "flixfilme"] },
     { name: "Railway", usedIn: ["financemove"] },
-  ],
-  practices: [
-    { name: "Clean Architecture", usedIn: ["physioflow"] },
     { name: "Vitest", usedIn: ["lab-tech"] },
-    { name: "Playwright", usedIn: [] },
+  ],
+  basics: [
+    { name: "React", usedIn: ["financemove"] },
+    { name: "NestJS", usedIn: [] },
+    { name: "MongoDB", usedIn: [] },
+    { name: "Prisma", usedIn: [] },
+    { name: "Drizzle", usedIn: [] },
+    { name: "Expo", usedIn: [] },
     { name: "Claude API", usedIn: [] },
   ],
 } as const satisfies Record<string, readonly Skill[]>;
 
-export const skillGroups = ["back", "front", "data", "delivery", "practices"] as const satisfies readonly (keyof typeof skills)[];
+export const skillGroups = ["work", "projects", "delivery", "basics"] as const satisfies readonly (keyof typeof skills)[];

@@ -1,19 +1,21 @@
 {
   "Metadata": {
     "title": "Juan Moraes | Full-stack Developer",
-    "description": "Portfolio of Juan Moraes, a full-stack developer based in Campinas, Brazil."
+    "description": "Portfolio of Juan Moraes, a full-stack developer based in Campinas, Brazil. C#, .NET, Node.js and Angular."
   },
   "Header": {
     "skip": "Skip to content",
     "language": "Language",
     "toggleTheme": "Toggle light and dark theme",
     "menu": "Menu",
+    "universe": "Universe",
     "about": "Who I am",
     "projects": "Projects",
     "contact": "Contact"
   },
   "Hero": {
     "role": "Full-stack Developer",
+    "stack": "C#, .NET, Node.js and Angular",
     "availability": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil",
     "start": "Meet Juan",
     "read": "See the projects",
@@ -21,18 +23,22 @@
     "path": "Where you are",
     "map": "Universe map",
     "explain": "Read it all on one page",
+    "controls": "Universe navigation",
+    "back": "Back",
+    "position": "{position} of {total}",
     "previous": "Previous",
     "next": "Next",
     "live": "Open the site",
     "code": "View the code",
     "hintTouch": "Tap a galaxy, planet or star. Swipe sideways to rotate.",
-    "hintMouse": "Click to travel, drag to rotate. Arrow keys follow the tour and Esc goes back.",
+    "hintMouse": "Click to travel and drag to rotate. On the keyboard: arrows for previous and next, Esc to go back.",
     "explore": "Explore",
     "projects": "Projects"
   },
   "Cases": {
     "title": "Projects",
-    "intro": "The problem, the solution and the most interesting technical decision in each one."
+    "intro": "The problem, the solution and the most interesting technical decision in each one.",
+    "back": "See it in the universe"
   },
   "Stops": {
     "problem": "The problem",
@@ -44,39 +50,76 @@
   },
   "Me": {
     "name": "Who I am",
-    "summary": "Full-stack developer in Campinas, Brazil. Each planet in this galaxy tells a part of my story.",
+    "summary": "Junior full-stack developer in Campinas, Brazil, working with C#, .NET, Node.js and Angular. Each planet in this galaxy tells a part of my story.",
     "about": {
       "title": "About me",
       "paragraphs": [
-        "I'm Juan, a full-stack developer from Campinas, Brazil. I build corporate systems, automations and APIs, from the database to the screen.",
-        "My capstone project became a system that a physiotherapist actually uses. I also create my own projects for finance and teaching technology.",
-        "I am always studying software architecture, clean code and English."
+        "I'm Juan Guilherme Lima Moraes, a junior full-stack developer from Campinas, Brazil. I work at Moderna Tecnologia with C#, .NET, Node.js and Angular.",
+        "I started in technical support, moved through embedded systems and found my place in programming. At Moderna, I joined as an intern and became an analyst in about a year.",
+        "What I enjoy most is taking manual, repetitive work and turning it into a system people use every day."
       ]
     },
     "experience": {
       "title": "Experience",
-      "role": "Full-stack Developer on corporate systems",
-      "items": [
-        "I work on corporate platforms with C# (.NET 8), Node.js, Angular and PostgreSQL.",
-        "I built an automation with .NET and Playwright that turned a full workday of manual processes into minutes of automatic execution."
+      "more": "Read the full story",
+      "jobs": [
+        {
+          "company": "Moderna Tecnologia",
+          "role": "Junior Software Development Analyst",
+          "period": "Feb 2025 to present",
+          "summary": "From intern to analyst in about a year. I created Moderna Runner, a desktop app that automates processes on the website of Anatel, Brazil's telecom regulator.",
+          "items": [
+            "I joined as an intern, became an assistant after 6 months and a junior analyst 6 months later.",
+            "I work every day with Angular and Node.js on the company's systems, and with C# and .NET on automations.",
+            "I created Moderna Runner, an automation hub that submits projects for review by Anatel (Brazil's telecom regulator), generates early approval codes and fetches certificates already approved, on the Mosaico (SCH) and Certifica systems.",
+            "The first version was a set of Node.js and TypeScript scripts on a shared virtual machine. Version 2 became a desktop app with .NET, Playwright, Photino and Angular: each person has their own, with no need for the virtual machine or for waiting on someone else.",
+            "What used to take a full day of manual work now runs in minutes."
+          ]
+        },
+        {
+          "company": "CodeInnove",
+          "role": "Freelance Full-stack Developer",
+          "period": "Jan 2024 to Jan 2025",
+          "summary": "Consulting for small clients, in direct contact with them.",
+          "items": [
+            "I talked with clients to understand the problem and define what a system needed to solve.",
+            "This is where I really started programming, with NestJS, React and Next.js."
+          ]
+        },
+        {
+          "company": "Carel Sul América",
+          "role": "Embedded systems for HVAC and refrigeration",
+          "summary": "Customer support, assembly and block programming of controllers.",
+          "items": [
+            "I supported customers and adjusted Carel control boards.",
+            "I assembled refrigeration systems and did the block programming."
+          ]
+        },
+        {
+          "company": "Foxconn",
+          "role": "Technical support apprentice",
+          "summary": "My first job, in technical support and infrastructure.",
+          "items": [
+            "My first job: technical support and plenty of hands-on infrastructure work."
+          ]
+        }
       ]
     },
     "skills": {
       "title": "Skills",
       "groups": {
-        "back": "Back-end",
-        "front": "Front-end",
-        "data": "Data",
-        "delivery": "Delivery",
-        "practices": "Quality and AI"
+        "work": "Main stack, used at work",
+        "projects": "Used in my own projects",
+        "delivery": "Delivery and quality",
+        "basics": "Used before, basic knowledge"
       },
       "usedIn": "Used in"
     },
     "education": {
       "title": "Education",
-      "course": "Computer Science",
-      "date": "Graduating in December 2026",
-      "capstone": "Capstone: PhysioFlow, a clinic management system built for a real client.",
+      "course": "Computer Science, UNIP (Universidade Paulista)",
+      "date": "Completed in December 2026",
+      "capstone": "Capstone graded 10 out of 10: PhysioFlow, a clinic management system built for a real client.",
       "english": "English: basic, currently improving."
     },
     "contact": {
@@ -87,9 +130,9 @@
   },
   "Projects": {
     "physioflow": {
-      "status": "In production for a real client",
+      "status": "In production for a real client, and evolving",
       "summary": "Clinic management for physiotherapists: patients, schedule, progress notes and billing.",
-      "problem": "An independent physiotherapist needed patients, schedule, records and payments in one place.",
+      "problem": "A small physiotherapy clinic in the Campinas area kept its schedule, records and patient assessments on paper. The physiotherapist needed everything in one place, along with payments.",
       "solution": "A web system where each treatment becomes a protocol split into cycles. Completing a session moves the cycle forward automatically, and undoing it returns to the right point. Each professional sees only their own patients.",
       "challenge": "The server runs on universal time (UTC). After 9 pm in Brazil it is already the next day there, so the dashboard showed the wrong schedule. The fix was a clinic clock, covered by tests, that works out the right day before querying the database.",
       "steps": [
@@ -109,7 +152,7 @@
       ]
     },
     "financemove": {
-      "status": "Live MVP",
+      "status": "Live MVP, still in development",
       "summary": "Personal finance with accounts, card bills, installments, recurring entries and budgets.",
       "problem": "Knowing how much you owe on a card is harder than it looks: an installment purchase affects several months, and each card closes on a different day.",
       "solution": "An app that spreads installments over the right bills, posts recurring entries and compares spending with each category budget.",

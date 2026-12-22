@@ -62,12 +62,15 @@ function Case({ project }: { project: Project }) {
   const t = useTranslations();
 
   return (
-    <article id={`case-${project.id}`} className="scroll-mt-8 border-t border-border py-12 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-16">
+    <article id={`case-${project.id}`} className="scroll-mt-20 border-t border-border py-12 lg:grid lg:grid-cols-[18rem_1fr] lg:gap-16">
       <div>
         <h3 className="text-3xl font-bold tracking-tight wide">{project.name}</h3>
         <p className="mt-2 font-medium text-accent">{t(`Projects.${project.id}.status`)}</p>
         <p className="mt-4 mb-5 text-muted">{project.stack.join(", ")}</p>
         <ProjectLinks project={project} />
+        <a href={`#${project.id}`} className="mt-3 inline-block font-medium text-muted hover:text-foreground">
+          ↑ {t("Cases.back")}
+        </a>
       </div>
       <div className="mt-8 lg:mt-1">
         <p className="mb-10 max-w-2xl text-xl leading-relaxed">{t(`Projects.${project.id}.summary`)}</p>
@@ -91,7 +94,7 @@ export function Cases() {
   const t = useTranslations("Cases");
 
   return (
-    <section id="projects" className="mx-auto w-full max-w-7xl scroll-mt-8 px-6 py-20">
+    <section id="projects" className="mx-auto w-full max-w-7xl scroll-mt-20 px-6 py-20">
       <h2 className="text-5xl font-bold tracking-tight wide">{t("title")}</h2>
       <p className="mt-4 mb-12 max-w-xl text-lg text-muted">{t("intro")}</p>
       {projects.map((project) => (

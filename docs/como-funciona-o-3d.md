@@ -27,7 +27,7 @@ navegador funciona sem código extra.
 | `src/content/skills.ts` | Skills e os projetos em que cada uma foi usada |
 | `messages/pt.json` e `messages/en.json` | Todos os textos |
 | `src/components/hero.tsx` | Abertura: teclado, tema e decisão de ligar o 3D |
-| `src/components/panels.tsx` | Texto de cada lugar, caminho, mapa e anterior/próximo |
+| `src/components/panels.tsx` | Texto de cada lugar, caminho, mapa e a barra de voltar, anterior e próximo |
 | `src/components/me.tsx` | Conteúdo sobre mim |
 | `src/components/cases.tsx` | Explicação completa de cada projeto |
 | `src/components/universe/scene.tsx` | Monta a cena e os nomes na tela |
