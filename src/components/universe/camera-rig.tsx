@@ -3,11 +3,11 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef, type RefObject } from "react";
 import * as THREE from "three";
-import type { Place } from "@/content/projects";
-import { frames, placeOnOrbit } from "./geometry";
+import { juan, projectStops, type Place, type ProjectStop } from "@/content/universe";
+import { constellations, frames, placeOnOrbit } from "./geometry";
 
 const up = new THREE.Vector3(0, 1, 0);
-const planetPoint = new THREE.Vector3();
+const target = new THREE.Vector3();
 const side = new THREE.Vector3();
 const inward = new THREE.Vector3();
 const offset = new THREE.Vector3();
@@ -25,42 +25,62 @@ function frameView(view: View, place: Place, time: number, wide: boolean) {
       eye.set(2, 34, 78);
       look.set(-3, 0, -8);
     } else {
-      // Na tela em pé, este ângulo empilha as três galáxias acima do texto.
-      eye.set(122, 108, 167);
-      look.set(22, -42, -34);
+      // Na tela em pé, este ângulo distribui as galáxias acima do texto.
+      eye.set(23, 133, 172);
+      look.set(23, -56, -35);
     }
     return;
   }
 
   const frame = frames[place.galaxy.id];
 
-  if (!place.project) {
+  if (!place.stop) {
     if (wide) {
-      eye.set(-1.5, 7.4, 16.5);
-      look.set(-4.2, -0.4, 0);
+      eye.set(-1.5, 8.6, 18.5);
+      look.set(-4.9, -0.4, 0);
     } else {
       eye.set(0, 20, 37);
       look.set(0, -7.6, 0);
     }
+    // A constelação ocupa mais altura que o sistema solar: sobe um pouco na tela.
+    if (place.galaxy.kind === "project") look.y -= 1.7;
     eye.add(frame.center);
     look.add(frame.center);
     return;
   }
 
+  if (place.galaxy.kind === "project") {
+    // De fora para dentro: a estrela na frente, à direita do texto, e o planeta do projeto ao fundo.
+    const index = projectStops.indexOf(place.stop as ProjectStop);
+    target.copy(constellations[place.galaxy.id][index]).applyMatrix4(frame.matrix);
+    inward.copy(frame.center).sub(target).normalize();
+    side.copy(inward).cross(up).normalize();
+    eye
+      .copy(target)
+      .addScaledVector(inward, wide ? -5 : -8)
+      .addScaledVector(side, wide ? -2.2 : -2.6)
+      .addScaledVector(up, 1.6);
+    look.copy(target).addScaledVector(inward, 1.5);
+    if (wide) look.addScaledVector(side, -1.6);
+    else look.addScaledVector(up, -2.3);
+    return;
+  }
+
   // Do lado do planeta iluminado pela estrela, com ele à direita do texto.
-  const { planet } = place.project;
-  placeOnOrbit(planetPoint, planet, time).applyMatrix4(frame.matrix);
-  inward.copy(frame.center).sub(planetPoint).normalize();
+  const planet = juan.stops.find(({ id }) => id === place.stop) ?? juan.stops[0];
+  const { size } = planet.look;
+  placeOnOrbit(target, planet.orbit, time).applyMatrix4(frame.matrix);
+  inward.copy(frame.center).sub(target).normalize();
   side.copy(inward).cross(up).normalize();
-  const distance = planet.size * (wide ? 6 : 8.5);
+  const distance = size * (wide ? 6 : 8.5);
   eye
-    .copy(planetPoint)
+    .copy(target)
     .addScaledVector(inward, distance * 0.62)
     .addScaledVector(side, distance * 0.72)
     .addScaledVector(up, distance * 0.3);
-  look.copy(planetPoint);
-  if (wide) look.addScaledVector(side.copy(planetPoint).sub(eye).cross(up).normalize(), -planet.size * 1.9);
-  else look.addScaledVector(up, -planet.size * 1.7);
+  look.copy(target);
+  if (wide) look.addScaledVector(side.copy(target).sub(eye).cross(up).normalize(), -size * 1.9);
+  else look.addScaledVector(up, -size * 1.7);
 }
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2);

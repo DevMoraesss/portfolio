@@ -6,45 +6,83 @@
   "Header": {
     "skip": "Pular para o conteúdo",
     "language": "Idioma",
-    "toggleTheme": "Alternar entre tema claro e escuro"
+    "toggleTheme": "Alternar entre tema claro e escuro",
+    "menu": "Menu",
+    "about": "Quem sou eu",
+    "projects": "Projetos",
+    "contact": "Contato"
   },
   "Hero": {
     "role": "Desenvolvedor Full-stack",
     "availability": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP",
-    "start": "Começar a visita",
-    "read": "Ler sobre os projetos",
+    "start": "Conhecer o Juan",
+    "read": "Ver os projetos",
     "universe": "Universo",
     "path": "Onde você está",
-    "map": "Mapa dos projetos",
-    "visit": "Visitar {name}",
-    "explain": "Entender o projeto",
+    "map": "Mapa do universo",
+    "explain": "Ler tudo em uma página",
     "previous": "Anterior",
     "next": "Próximo",
     "live": "Abrir o site",
     "code": "Ver o código",
-    "hintTouch": "Toque em uma galáxia ou planeta. Deslize para o lado para girar.",
-    "hintMouse": "Clique para viajar, arraste para girar. As setas trocam de projeto e Esc volta."
+    "hintTouch": "Toque em uma galáxia, planeta ou estrela. Deslize para o lado para girar.",
+    "hintMouse": "Clique para viajar, arraste para girar. As setas seguem a visita e Esc volta.",
+    "explore": "Explorar",
+    "projects": "Projetos"
   },
   "Cases": {
     "title": "Projetos",
-    "intro": "O problema, a solução e a decisão técnica mais interessante de cada um.",
+    "intro": "O problema, a solução e a decisão técnica mais interessante de cada um."
+  },
+  "Stops": {
     "problem": "O problema",
     "solution": "A solução",
+    "features": "O que foi feito",
+    "flow": "Como funciona",
     "challenge": "O desafio técnico",
-    "flow": "Como funciona, em ordem"
+    "stack": "Tecnologias"
   },
-  "Galaxies": {
-    "health": {
-      "name": "Saúde",
-      "description": "Sistemas para quem cuida de pessoas e para quem cuida de si."
+  "Me": {
+    "name": "Quem sou eu",
+    "summary": "Desenvolvedor full-stack em Campinas. Cada planeta desta galáxia conta uma parte da minha história.",
+    "about": {
+      "title": "Sobre mim",
+      "paragraphs": [
+        "Sou o Juan, desenvolvedor full-stack de Campinas. Construo sistemas corporativos, automações e APIs, do banco de dados até a tela.",
+        "Meu trabalho de conclusão de curso virou um sistema que uma fisioterapeuta usa de verdade. Também crio projetos próprios para treino, finanças e ensino de tecnologia.",
+        "Estou sempre estudando arquitetura de software, código limpo e inglês."
+      ]
     },
-    "daily": {
-      "name": "Dia a dia",
-      "description": "Ferramentas para organizar o dinheiro e as conversas."
+    "experience": {
+      "title": "Experiência",
+      "role": "Desenvolvedor Full-stack em sistemas corporativos",
+      "items": [
+        "Trabalho em plataformas corporativas com C# (.NET 8), Node.js, Angular e PostgreSQL.",
+        "Construí uma automação com .NET e Playwright que transformou um dia inteiro de processos manuais em minutos de execução automática."
+      ]
     },
-    "content": {
-      "name": "Conteúdo",
-      "description": "Lugares para aprender e para descobrir algo novo."
+    "skills": {
+      "title": "Skills",
+      "groups": {
+        "back": "Back-end",
+        "front": "Front-end",
+        "data": "Dados",
+        "delivery": "Entrega",
+        "practices": "Qualidade e IA"
+      },
+      "usedIn": "Usei em"
+    },
+    "education": {
+      "title": "Formação",
+      "course": "Ciência da Computação",
+      "date": "Conclusão em dezembro de 2026",
+      "capstone": "Trabalho de conclusão: PhysioFlow, um sistema de gestão clínica feito para uma cliente real.",
+      "english": "Inglês: básico, em evolução."
+    },
+    "contact": {
+      "title": "Contato",
+      "text": "Aberto a oportunidades: remoto (Brasil e exterior) ou híbrido em Campinas-SP.",
+      "email": "E-mail"
     }
   },
   "Projects": {
@@ -60,6 +98,14 @@
         "Protocolo em ciclos",
         "Sessões na agenda",
         "Fechamento do mês"
+      ],
+      "features": [
+        "Cadastro de pacientes, com responsáveis para menores de idade",
+        "Agenda em calendário",
+        "Avaliações, evoluções e protocolos com ciclos",
+        "Pagamento por sessão, semana, quinzena ou mês",
+        "Anexos de exames e laudos",
+        "Painel com o dia e alertas"
       ]
     },
     "crazy-training": {
@@ -74,6 +120,14 @@
         "IA organiza",
         "Pessoa revisa",
         "Treino pronto"
+      ],
+      "features": [
+        "Treino do dia em rodízio, com a carga da última vez",
+        "Cronômetro de descanso e resumo no fim",
+        "Editor de treinos com busca de exercícios em português",
+        "Importação da ficha por PDF ou CSV",
+        "Calendário com corrida, natação e outras atividades",
+        "Diário alimentar com metas"
       ]
     },
     "psicoflow": {
@@ -87,6 +141,14 @@
         "Paciente",
         "Consulta",
         "Prontuário"
+      ],
+      "features": [
+        "Cadastro e login com token JWT",
+        "Perfis de acesso, com área de administrador",
+        "Cadastro de pacientes",
+        "Consultas com tipo e situação",
+        "Prontuário ligado à consulta",
+        "Ambientes separados com Docker"
       ]
     },
     "financemove": {
@@ -101,6 +163,14 @@
         "Fatura certa",
         "Orçamento",
         "Painel do mês"
+      ],
+      "features": [
+        "Contas e transferências",
+        "Cartão com fatura e limite",
+        "Compras parceladas",
+        "Contas recorrentes lançadas sozinhas",
+        "Orçamento por categoria",
+        "Exportação dos lançamentos"
       ]
     },
     "zapzap": {
@@ -115,6 +185,13 @@
         "Sincronização",
         "Banco próprio",
         "Tela de chat"
+      ],
+      "features": [
+        "Conexão do número por QR code",
+        "Mais de um número no mesmo painel",
+        "Lista de conversas e histórico",
+        "Envio de mensagens de texto",
+        "Sincronização com banco próprio"
       ]
     },
     "lab-tech": {
@@ -129,6 +206,13 @@
         "Cena animada",
         "Código ao lado",
         "Revisão"
+      ],
+      "features": [
+        "Trilhas divididas em etapas",
+        "Lições com cena animada passo a passo",
+        "Código em C#, Python, C++, TypeScript e Java",
+        "Guia para preparar o ambiente",
+        "Progresso salvo e página de revisões"
       ]
     },
     "flixfilme": {
@@ -142,6 +226,12 @@
         "Detalhes",
         "Trailer",
         "Favoritos"
+      ],
+      "features": [
+        "Filmes em cartaz",
+        "Página do filme com detalhes e trailer",
+        "Lista de favoritos",
+        "Layout para celular, tablet e computador"
       ]
     }
   },

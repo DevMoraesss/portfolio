@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
 import * as THREE from "three";
-import { galaxies, type GalaxyId, type Planet } from "@/content/projects";
+import { galaxies, projects, projectStops, type Galaxy, type Orbit, type ProjectId } from "@/content/universe";
 
 /** Sorteio com semente: o céu sai igual em toda visita. */
 export function seeded(seed: number) {
@@ -18,12 +18,25 @@ export const frames = Object.fromEntries(
     const rotation = new THREE.Quaternion().setFromEuler(new THREE.Euler(...galaxy.tilt));
     return [galaxy.id, { center, matrix: new THREE.Matrix4().compose(center, rotation, new THREE.Vector3(1, 1, 1)) }];
   }),
-) as Record<GalaxyId, { center: THREE.Vector3; matrix: THREE.Matrix4 }>;
+) as Record<Galaxy["id"], { center: THREE.Vector3; matrix: THREE.Matrix4 }>;
 
-export function placeOnOrbit(target: THREE.Vector3, planet: Planet, time: number) {
-  const angle = planet.start + time * planet.speed;
-  return target.set(Math.cos(angle) * planet.orbit, 0, Math.sin(angle) * planet.orbit);
+export function placeOnOrbit(target: THREE.Vector3, orbit: Orbit, time: number) {
+  const angle = orbit.start + time * orbit.speed;
+  return target.set(Math.cos(angle) * orbit.radius, 0, Math.sin(angle) * orbit.radius);
 }
+
+/** As estrelas de cada projeto, em volta do planeta. A semente muda, então cada constelação tem um desenho. */
+export const constellations = Object.fromEntries(
+  projects.map((project, order) => {
+    const random = seeded(order * 977 + 53);
+    const stars = projectStops.map((_, index) => {
+      const angle = 2.75 - index * 0.98 + (random() - 0.5) * 0.35;
+      const radius = 4.6 + random() * 1.5;
+      return new THREE.Vector3(Math.cos(angle) * radius, (random() - 0.5) * 3.4, Math.sin(angle) * radius);
+    });
+    return [project.id, stars];
+  }),
+) as Record<ProjectId, THREE.Vector3[]>;
 
 export type Labels = RefObject<HTMLDivElement | null>;
 

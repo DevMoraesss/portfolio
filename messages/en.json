@@ -6,45 +6,83 @@
   "Header": {
     "skip": "Skip to content",
     "language": "Language",
-    "toggleTheme": "Toggle light and dark theme"
+    "toggleTheme": "Toggle light and dark theme",
+    "menu": "Menu",
+    "about": "Who I am",
+    "projects": "Projects",
+    "contact": "Contact"
   },
   "Hero": {
     "role": "Full-stack Developer",
     "availability": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil",
-    "start": "Start the tour",
-    "read": "Read about the projects",
+    "start": "Meet Juan",
+    "read": "See the projects",
     "universe": "Universe",
     "path": "Where you are",
-    "map": "Project map",
-    "visit": "Visit {name}",
-    "explain": "Understand the project",
+    "map": "Universe map",
+    "explain": "Read it all on one page",
     "previous": "Previous",
     "next": "Next",
     "live": "Open the site",
     "code": "View the code",
-    "hintTouch": "Tap a galaxy or planet. Swipe sideways to rotate.",
-    "hintMouse": "Click to travel, drag to rotate. Arrow keys change project and Esc goes back."
+    "hintTouch": "Tap a galaxy, planet or star. Swipe sideways to rotate.",
+    "hintMouse": "Click to travel, drag to rotate. Arrow keys follow the tour and Esc goes back.",
+    "explore": "Explore",
+    "projects": "Projects"
   },
   "Cases": {
     "title": "Projects",
-    "intro": "The problem, the solution and the most interesting technical decision in each one.",
+    "intro": "The problem, the solution and the most interesting technical decision in each one."
+  },
+  "Stops": {
     "problem": "The problem",
     "solution": "The solution",
+    "features": "What was built",
+    "flow": "How it works",
     "challenge": "The technical challenge",
-    "flow": "How it works, in order"
+    "stack": "Technologies"
   },
-  "Galaxies": {
-    "health": {
-      "name": "Health",
-      "description": "Systems for people who care for others and for themselves."
+  "Me": {
+    "name": "Who I am",
+    "summary": "Full-stack developer in Campinas, Brazil. Each planet in this galaxy tells a part of my story.",
+    "about": {
+      "title": "About me",
+      "paragraphs": [
+        "I'm Juan, a full-stack developer from Campinas, Brazil. I build corporate systems, automations and APIs, from the database to the screen.",
+        "My capstone project became a system that a physiotherapist actually uses. I also create my own projects for fitness, finance and teaching technology.",
+        "I am always studying software architecture, clean code and English."
+      ]
     },
-    "daily": {
-      "name": "Everyday life",
-      "description": "Tools for keeping money and conversations organized."
+    "experience": {
+      "title": "Experience",
+      "role": "Full-stack Developer on corporate systems",
+      "items": [
+        "I work on corporate platforms with C# (.NET 8), Node.js, Angular and PostgreSQL.",
+        "I built an automation with .NET and Playwright that turned a full workday of manual processes into minutes of automatic execution."
+      ]
     },
-    "content": {
-      "name": "Content",
-      "description": "Places to learn and to discover something new."
+    "skills": {
+      "title": "Skills",
+      "groups": {
+        "back": "Back-end",
+        "front": "Front-end",
+        "data": "Data",
+        "delivery": "Delivery",
+        "practices": "Quality and AI"
+      },
+      "usedIn": "Used in"
+    },
+    "education": {
+      "title": "Education",
+      "course": "Computer Science",
+      "date": "Graduating in December 2026",
+      "capstone": "Capstone: PhysioFlow, a clinic management system built for a real client.",
+      "english": "English: basic, currently improving."
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "Open to opportunities: remote (Brazil and abroad) or hybrid in Campinas, Brazil.",
+      "email": "Email"
     }
   },
   "Projects": {
@@ -60,6 +98,14 @@
         "Treatment cycles",
         "Scheduled sessions",
         "Monthly closing"
+      ],
+      "features": [
+        "Patient records, with guardians for minors",
+        "Calendar schedule",
+        "Assessments, progress notes and treatment cycles",
+        "Payment per session, week, fortnight or month",
+        "Exam and report attachments",
+        "Dashboard with the day and alerts"
       ]
     },
     "crazy-training": {
@@ -74,6 +120,14 @@
         "AI organizes",
         "User reviews",
         "Workout ready"
+      ],
+      "features": [
+        "Rotating daily workout, with your last loads",
+        "Rest timer and a summary at the end",
+        "Workout editor with an exercise search in Portuguese",
+        "Plan import from PDF or CSV",
+        "Calendar with running, swimming and other activities",
+        "Food diary with goals"
       ]
     },
     "psicoflow": {
@@ -87,6 +141,14 @@
         "Patient",
         "Appointment",
         "Clinical record"
+      ],
+      "features": [
+        "Sign-up and login with a JWT token",
+        "Access roles, with an administrator area",
+        "Patient registration",
+        "Appointments with type and status",
+        "Clinical record linked to the appointment",
+        "Separate environments with Docker"
       ]
     },
     "financemove": {
@@ -101,6 +163,14 @@
         "Right bill",
         "Budget",
         "Monthly dashboard"
+      ],
+      "features": [
+        "Accounts and transfers",
+        "Cards with bills and limits",
+        "Installment purchases",
+        "Recurring bills posted automatically",
+        "Budget by category",
+        "Transaction export"
       ]
     },
     "zapzap": {
@@ -115,6 +185,13 @@
         "Sync",
         "Own database",
         "Chat screen"
+      ],
+      "features": [
+        "Number connection through a QR code",
+        "More than one number in the same dashboard",
+        "Conversation list and history",
+        "Text message sending",
+        "Sync with its own database"
       ]
     },
     "lab-tech": {
@@ -129,6 +206,13 @@
         "Animated scene",
         "Code alongside",
         "Review"
+      ],
+      "features": [
+        "Tracks split into stages",
+        "Lessons with a step-by-step animated scene",
+        "Code in C#, Python, C++, TypeScript and Java",
+        "Guide for setting up your environment",
+        "Saved progress and a review page"
       ]
     },
     "flixfilme": {
@@ -142,6 +226,12 @@
         "Details",
         "Trailer",
         "Favorites"
+      ],
+      "features": [
+        "Movies in theaters",
+        "Movie page with details and trailer",
+        "Favorites list",
+        "Layout for phone, tablet and desktop"
       ]
     }
   },
