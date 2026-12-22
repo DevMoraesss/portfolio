@@ -63,6 +63,7 @@ function UniversePanel() {
         Moraes
       </h1>
       <p className="mt-5 text-xl font-medium">{t("role")}</p>
+      <p className="mt-1 text-lg text-accent">{t("stack")}</p>
       <p className="mt-2 text-muted">{t("availability")}</p>
       <p className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a href="#juan" className={mainAction}>
