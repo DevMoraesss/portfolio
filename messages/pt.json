@@ -49,7 +49,7 @@
       "title": "Sobre mim",
       "paragraphs": [
         "Sou o Juan, desenvolvedor full-stack de Campinas. Construo sistemas corporativos, automações e APIs, do banco de dados até a tela.",
-        "Meu trabalho de conclusão de curso virou um sistema que uma fisioterapeuta usa de verdade. Também crio projetos próprios de finanças, comunicação e ensino de tecnologia.",
+        "Meu trabalho de conclusão de curso virou um sistema que uma fisioterapeuta usa de verdade. Também crio projetos próprios de finanças e de ensino de tecnologia.",
         "Estou sempre estudando arquitetura de software, código limpo e inglês."
       ]
     },
@@ -128,27 +128,6 @@
         "Contas recorrentes lançadas sozinhas",
         "Orçamento por categoria",
         "Exportação dos lançamentos"
-      ]
-    },
-    "zapzap": {
-      "status": "Projeto de estudo",
-      "summary": "Painel para acompanhar e responder conversas do WhatsApp a partir de um banco próprio.",
-      "problem": "Quem usa mais de um número de WhatsApp precisa alternar entre eles e não tem o histórico em um banco que possa consultar.",
-      "solution": "O número é conectado por QR code. Um servidor busca as conversas pela Evolution API, guarda tudo no PostgreSQL e mostra em uma tela de chat, que também envia mensagens.",
-      "challenge": "A sincronização roda várias vezes e não pode duplicar mensagens. Cada registro tem uma chave única: se já existe, é atualizado; se não, é criado. Um erro em um número não interrompe os outros.",
-      "steps": [
-        "WhatsApp",
-        "Evolution API",
-        "Sincronização",
-        "Banco próprio",
-        "Tela de chat"
-      ],
-      "features": [
-        "Conexão do número por QR code",
-        "Mais de um número no mesmo painel",
-        "Lista de conversas e histórico",
-        "Envio de mensagens de texto",
-        "Sincronização com banco próprio"
       ]
     },
     "lab-tech": {

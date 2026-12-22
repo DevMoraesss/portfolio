@@ -49,7 +49,7 @@
       "title": "About me",
       "paragraphs": [
         "I'm Juan, a full-stack developer from Campinas, Brazil. I build corporate systems, automations and APIs, from the database to the screen.",
-        "My capstone project became a system that a physiotherapist actually uses. I also create my own projects for finance, messaging and teaching technology.",
+        "My capstone project became a system that a physiotherapist actually uses. I also create my own projects for finance and teaching technology.",
         "I am always studying software architecture, clean code and English."
       ]
     },
@@ -128,27 +128,6 @@
         "Recurring bills posted automatically",
         "Budget by category",
         "Transaction export"
-      ]
-    },
-    "zapzap": {
-      "status": "Study project",
-      "summary": "A dashboard to follow and answer WhatsApp conversations from its own database.",
-      "problem": "People with more than one WhatsApp number have to switch between them and have no history in a database they can query.",
-      "solution": "A number connects through a QR code. A server fetches conversations through the Evolution API, stores them in PostgreSQL and shows them on a chat screen that also sends messages.",
-      "challenge": "The sync runs many times and must not duplicate messages. Every record has a unique key: if it exists it is updated, otherwise it is created. An error in one number does not stop the others.",
-      "steps": [
-        "WhatsApp",
-        "Evolution API",
-        "Sync",
-        "Own database",
-        "Chat screen"
-      ],
-      "features": [
-        "Number connection through a QR code",
-        "More than one number in the same dashboard",
-        "Conversation list and history",
-        "Text message sending",
-        "Sync with its own database"
       ]
     },
     "lab-tech": {
